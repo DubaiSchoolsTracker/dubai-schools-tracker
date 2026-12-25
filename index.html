@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai Schools Tracker</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#edf3fb;--muted:#9aabc2;--gold:#e7b85c;--green:#70c6a0;--blue:#7ea9ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#a9c8ff;text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line);background:#0d1728;position:sticky;top:0;z-index:5}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#f0cb79,#b98332);display:grid;place-items:center;color:#111827;font-weight:900}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:1.3px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}.nav button,.btn{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 12px;border-radius:9px;cursor:pointer;font:inherit}
+.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text);border-color:var(--line)}
+main{padding:32px 0 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.1;margin:8px 0 9px;letter-spacing:-1.2px}
+.sub{color:var(--muted);max-width:660px;margin:0}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);padding:7px 10px;border-radius:30px;color:var(--muted);font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.stat,.panel,.school,.notice{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.stat{padding:17px}.stat b{display:block;font-size:26px;letter-spacing:-.7px}.stat span{color:var(--muted);font-size:12px}
+.panel{padding:18px;margin-bottom:18px}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px}
+input,select,textarea{width:100%;background:#0c1627;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+label{display:block;color:var(--muted);font-size:11px;margin:0 0 6px 2px}
+.btn.primary{background:var(--gold);color:#172033;font-weight:800}.btn.outline{border-color:var(--line);color:var(--text)}.btn:hover{filter:brightness(1.08)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.sectionhead h2{font-size:18px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.school{padding:17px;display:flex;flex-direction:column;gap:12px}
+.schooltop{display:flex;justify-content:space-between;gap:12px}.school h3{font-size:16px;margin:0 0 3px}.school .area{font-size:12px;color:var(--muted)}
+.rating{white-space:nowrap;height:max-content;border:1px solid #806b3c;background:#30291c;color:#f1ce80;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:800}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;color:#c0d1e8;background:#1c2b43;border:1px solid #2c405e;border-radius:6px;padding:4px 7px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.meta span{font-size:10px;color:var(--muted);display:block}.meta b{font-size:12px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.actions label{margin:0;display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer}.actions input{width:auto}
+.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+.tab{display:none}.tab.active{display:block}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.notice{padding:16px;margin-bottom:10px}.notice h3{font-size:14px;margin:0 0 5px}.notice p{font-size:12px;color:var(--muted);margin:0 0 9px}
+.calendarrow{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:12px 0}.calendarrow:last-child{border:0}
+.area-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.area-chip{padding:14px;background:#0d192b;border:1px solid var(--line);border-radius:10px}.area-chip b{display:block}.area-chip span{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:11px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.modalbox{max-width:560px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;max-height:90vh;overflow:auto}
+@media(max-width:850px){.filters{grid-template-columns:1fr 1fr}.filters .search{grid-column:1/-1}.stats{grid-template-columns:repeat(2,1fr)}.area-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.top{height:auto;padding:14px 0;align-items:flex-start;flex-direction:column}.nav{width:100%;overflow:auto;flex-wrap:nowrap}.nav button{white-space:nowrap}.hero{align-items:flex-start;flex-direction:column}.grid,.two{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.filters .search{grid-column:auto}.meta{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="brand"><div class="logo">DS</div><div>DUBAI SCHOOLS<small>TRACKER · DIRECTORY & INSIGHTS</small></div></div>
+ <nav class="nav">
+  <button class="active" data-tab="directory">Directory</button><button data-tab="performance">Performance</button><button data-tab="fees">Fees</button><button data-tab="updates">Updates</button><button data-tab="map">Areas</button><button data-tab="compare">Compare <span id="compareCount">0</span></button>
+ </nav>
+</div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">Dubai · 2026–27</div><h1>Find the right school.<br><span style="color:var(--gold)">Know what’s changing.</span></h1><p class="sub">A central dashboard for Dubai school profiles, inspection performance, fee information, academic calendars and announcements.</p></div><div class="pill"><i class="dot"></i> Demo dashboard · source-linked</div></section>
+<div class="stats">
+ <div class="stat"><b>230+</b><span>Schools listed by KHDA*</span></div><div class="stat"><b>6</b><span>School profiles in this demo</span></div><div class="stat"><b>5</b><span>Curriculum filters</span></div><div class="stat"><b>2026–27</b><span>Calendar year</span></div>
+</div>
+<section id="directory" class="tab active">
+ <div class="panel">
+  <div class="sectionhead" style="margin-top:0"><h2>School directory</h2><span class="small muted" id="resultCount">Showing demo profiles</span></div>
+  <div class="filters">
+   <div class="search"><label>SEARCH BY SCHOOL OR AREA</label><input id="search" placeholder="e.g. Dubai College, Al Barsha..."></div>
+   <div><label>CURRICULUM</label><select id="curriculum"><option value="">All curricula</option><option>UK</option><option>American</option><option>IB</option><option>Indian</option></select></div>
+   <div><label>KHDA RATING</label><select id="rating"><option value="">All ratings</option><option>Outstanding</option><option>Very good</option><option>Good</option><option>Acceptable</option><option>Not inspected</option></select></div>
+   <div><label>AREA</label><select id="area"><option value="">All areas</option><option>Al Barsha</option><option>Al Furjan</option><option>Oud Metha</option><option>Umm Suqeim</option><option>Al Safa</option><option>Al Wasl</option></select></div>
+   <div style="display:flex;align-items:end"><button class="btn outline" id="reset">Reset</button></div>
+  </div>
+ </div>
+ <div class="sectionhead"><h2>Schools</h2><span class="small muted">Select schools to compare</span></div>
+ <div class="grid" id="schoolGrid"></div>
+ <p class="small muted">*KHDA’s live directory lists over 230 schools. This prototype contains a small sample, not the complete directory. Use the official KHDA directory for the full, current list.</p>
+</section>
+<section id="performance" class="tab">
+ <div class="sectionhead"><h2>School performance</h2><span class="pill">KHDA / DSIB ratings</span></div>
+ <div class="panel"><p class="muted">Inspection ratings are shown with their inspection year. Ratings can differ between school phases and quality indicators; check the full inspection report before drawing conclusions.</p>
+ <table><thead><tr><th>School</th><th>Overall rating</th><th>Year shown by KHDA</th></tr></thead><tbody id="performanceRows"></tbody></table>
+ <p class="small muted">The official KHDA profile includes inspection summaries and reports where available.</p><a href="https://web.khda.gov.ae/en/Education-Directory/Schools" target="_blank" rel="noopener">Open KHDA school directory ↗</a></div>
+</section>
+<section id="fees" class="tab">
+ <div class="sectionhead"><h2>Fees explorer</h2><span class="pill">AED · verify by year group</span></div>
+ <div class="panel"><h3 style="margin-top:0">Fee information</h3><p class="muted">Fees vary by year group and academic year. To avoid showing outdated or guessed prices, this tracker links to each school's official KHDA fee fact sheet rather than inventing fee figures.</p><a href="https://web.khda.gov.ae/en/Education-Directory/Schools" target="_blank" rel="noopener">Find schools and open their fee fact sheets ↗</a></div>
+ <div class="panel"><h3 style="margin-top:0">What to compare</h3><div class="meta"><div><span>Tuition</span><b>By year group</b></div><div><span>Additional costs</span><b>Transport / uniform</b></div><div><span>Academic year</span><b>2026–27</b></div></div></div>
+</section>
+<section id="updates" class="tab">
+ <div class="sectionhead"><h2>Updates & school calendar</h2><span class="pill"><i class="dot"></i> Official source links</span></div>
+ <div class="two"><div class="panel">
+  <h3 style="margin-top:0">Academic calendar · 2026–27</h3>
+  <div class="calendarrow"><div><b>Winter break begins</b><div class="small muted">All schools following the September calendar</div></div><b>14 Dec 2026</b></div>
+  <div class="calendarrow"><div><b>Classes resume</b><div class="small muted">After winter break</div></div><b>4 Jan 2027</b></div>
+  <div class="calendarrow"><div><b>Spring break begins</b><div class="small muted">All schools following the September calendar</div></div><b>5 Apr 2027</b></div>
+  <div class="calendarrow"><div><b>Classes resume</b><div class="small muted">After spring break</div></div><b>12 Apr 2027</b></div>
+  <p class="small muted">Dates depend on the school's approved calendar and curriculum start month. Check the individual school calendar.</p>
+  <a href="https://web.khda.gov.ae/en/Resources/academic-calendar-dubai-private-schools" target="_blank" rel="noopener">KHDA academic calendar ↗</a>
+ </div><div>
+  <div class="notice"><h3>KHDA school directory</h3><p>Official profiles, school details, fees, calendars and reports.</p><a href="https://web.khda.gov.ae/en/Education-Directory/Schools" target="_blank" rel="noopener">View official directory ↗</a></div>
+  <div class="notice"><h3>KHDA parent guide</h3><p>Guidance on choosing a school and understanding inspection reports.</p><a href="https://web.khda.gov.ae/en/Guides/Parents/Choosing-a-School" target="_blank" rel="noopener">Read parent guide ↗</a></div>
+  <div class="notice"><h3>Live news feed</h3><p>This prototype does not yet connect to school announcement systems. No unverified alerts are displayed.</p></div>
+ </div></div>
+</section>
+<section id="map" class="tab">
+ <div class="sectionhead"><h2>Browse by area</h2><span class="pill">Area index · not a live map</span></div>
+ <div class="panel"><p class="muted">Choose an area to filter the directory. A full map with verified school coordinates can be added when the complete school dataset is connected.</p><div class="area-grid" id="areaGrid"></div></div>
+</section>
+<section id="compare" class="tab">
+ <div class="sectionhead"><h2>School comparison</h2><button class="btn outline" id="clearCompare">Clear selection</button></div>
+ <div class="panel"><div id="compareTable" class="muted">Choose schools in the Directory to compare them here.</div></div>
+</section>
+</main>
+<footer><div class="wrap">Dubai Schools Tracker · Prototype. KHDA is the authoritative source for Dubai private-school directory, inspection and fee information. This site is an independent demo and is not affiliated with KHDA.</div></footer>
+<div class="modal" id="modal"><div class="modalbox"><div style="display:flex;justify-content:space-between;gap:10px"><h2 id="modalTitle" style="margin:0">School profile</h2><button class="btn outline" id="closeModal">Close</button></div><div id="modalBody" style="margin-top:15px"></div></div></div>
+<script>
+const schools=[
+{name:"Arcadia Global School",area:"Al Furjan",curriculum:"UK",rating:"Good",year:"2025–2026",phase:"FS 1 – Year 9"},
+{name:"GEMS Metropole School – Al Waha",area:"Emirates Road",curriculum:"UK",rating:"Good",year:"2025–2026",phase:"FS 1 – Year 13"},
+{name:"Bloom World Academy",area:"Al Barsha",curriculum:"IB",rating:"Good",year:"2024–2025",phase:"ECC – Grade 11"},
+{name:"Dubai College",area:"Al Safouh",curriculum:"UK",rating:"Very good",year:"2023–2024",phase:"Year 7 – Year 13"},
+{name:"Kings’ School Dubai",area:"Umm Suqeim",curriculum:"UK",rating:"Outstanding",year:"2023–2024",phase:"FS 1 – Year 6"},
+{name:"Dubai English Speaking School",area:"Oud Metha",curriculum:"UK",rating:"Outstanding",year:"2023–2024",phase:"FS 1 – Year 6"},
+{name:"GEMS Dubai American Academy",area:"Al Barsha",curriculum:"American",rating:"Outstanding",year:"2023–2024",phase:"KG – Grade 12"},
+{name:"Jumeirah English Speaking School",area:"Al Safa",curriculum:"UK",rating:"Very good",year:"2023–2024",phase:"FS 1 – Year 13"},
+{name:"Our Own High School",area:"Al Warqa",curriculum:"Indian",rating:"Good",year:"2023–2024",phase:"KG – Grade 12"},
+{name:"Durham School",area:"Dubai Investment Park",curriculum:"UK",rating:"Acceptable",year:"2024–2025",phase:"FS 1 – Year 11"}
+];
+let selected=new Set();
+const $=id=>document.getElementById(id);
+function render(){
+ const q=$("search").value.toLowerCase(),c=$("curriculum").value,r=$("rating").value,a=$("area").value;
+ const filtered=schools.filter(s=>(s.name+" "+s.area).toLowerCase().includes(q)&&(!c||s.curriculum===c)&&(!r||s.rating===r)&&(!a||s.area.toLowerCase().includes(a.toLowerCase())));
+ $("resultCount").textContent=`Showing ${filtered.length} of ${schools.length} demo profiles`;
+ $("schoolGrid").innerHTML=filtered.length?filtered.map(s=>`<article class="school"><div class="schooltop"><div><h3>${s.name}</h3><div class="area">${s.area}, Dubai</div></div><span class="rating">${s.rating}</span></div><div class="tags"><span class="tag">${s.curriculum} curriculum</span><span class="tag">${s.phase}</span></div><div class="meta"><div><span>KHDA rating year</span><b>${s.year}</b></div><div><span>Tuition fees</span><b>See fact sheet</b></div><div><span>Location</span><b>${s.area}</b></div></div><div class="actions"><label><input type="checkbox" ${selected.has(s.name)?"checked":""} onchange="toggleCompare('${s.name.replaceAll("'","\\'")}',this.checked)"> Compare</label><button class="btn outline" onclick="profile('${s.name.replaceAll("'","\\'")}')">View profile ↗</button></div></article>`).join(""):'<div class="empty">No matching schools in this demo dataset. Try another filter or open the full KHDA directory.</div>';
+ $("performanceRows").innerHTML=schools.map(s=>`<tr><td>${s.name}</td><td>${s.rating}</td><td>${s.year}</td></tr>`).join("");
+ $("compareCount").textContent=selected.size;renderCompare();
+}
+function toggleCompare(n,on){on?selected.add(n):selected.delete(n);render()}
+function renderCompare(){const arr=schools.filter(s=>selected.has(s.name));$("compareTable").innerHTML=arr.length?`<div style="overflow:auto"><table><thead><tr><th>School</th>${arr.map(s=>`<th>${s.name}</th>`).join("")}</tr></thead><tbody>${[['Area',s=>s.area],['Curriculum',s=>s.curriculum],['KHDA rating',s=>s.rating],['Rating year',s=>s.year],['Year groups',s=>s.phase],['Fees',s=>'See KHDA fact sheet']].map(row=>`<tr><th>${row[0]}</th>${arr.map(s=>`<td>${row[1](s)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:'Choose schools in the Directory to compare them here.'}
+function profile(n){const s=schools.find(x=>x.name===n);$("modalTitle").textContent=s.name;$("modalBody").innerHTML=`<p class="muted">${s.area}, Dubai · ${s.curriculum} curriculum</p><div class="tags"><span class="tag">${s.rating} · ${s.year}</span><span class="tag">${s.phase}</span></div><p>Use the official KHDA profile to verify current fees, contact details, approved calendar and inspection report.</p><a href="https://web.khda.gov.ae/en/Education-Directory/Schools" target="_blank" rel="noopener">Find this school on KHDA ↗</a>`;$("modal").classList.add("open")}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")}));
+["search","curriculum","rating","area"].forEach(id=>$(id).addEventListener("input",render));
+$("reset").onclick=()=>{["search","curriculum","rating","area"].forEach(id=>$(id).value="");render()};
+$("clearCompare").onclick=()=>{selected.clear();render()};
+$("closeModal").onclick=()=>$("modal").classList.remove("open");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};
+$("areaGrid").innerHTML=["Al Barsha","Al Furjan","Oud Metha","Umm Suqeim","Al Safa","Al Wasl","Mirdif","Dubai Investment Park"].map(a=>`<button class="area-chip" onclick="document.querySelector('[data-tab=directory]').click();$('area').value='${a}';render()"><b>${a}</b><span>Filter schools in this area →</span></button>`).join("");
+render();
+</script>
+</body></html>
